@@ -15,7 +15,9 @@ def main():
     fetch.add_argument("source", choices=["french", "tiingo"])
     fetch.add_argument("--refresh", action="store_true")
     commands.add_parser("build")
-    commands.add_parser("report").add_argument("name", choices=["historical"])
+    commands.add_parser("report").add_argument(
+        "name", choices=["historical", "proxies"]
+    )
     args = parser.parse_args()
     try:
         if args.command == "fetch":
@@ -32,6 +34,10 @@ def main():
 
             if args.command == "build":
                 historical.build()
+            elif args.name == "proxies":
+                from .analysis import proxies
+
+                proxies.report()
             else:
                 historical.report()
     except (OSError, ValueError, httpx.HTTPError, BadZipFile) as exc:

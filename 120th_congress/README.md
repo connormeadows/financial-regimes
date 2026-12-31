@@ -44,3 +44,11 @@ uv run 120th-congress fetch tiingo
 ```
 
 The [EOD client](https://www.tiingo.com/documentation/end-of-day) requests one history per symbol in `config/universe.toml` through the last completed NYSE session. Provider availability can lag. Successful symbols are cached individually so a failed batch can resume. Check actual coverage in the metadata. The command writes `etf_prices.parquet` with raw and adjusted opens and closes, volume, distributions, split factors and adjusted close returns between successive available observations. First returns are null. The ETF pilot is separate from the long-run report.
+
+## Comparing industry portfolios with ETFs
+
+After `build`, run `uv run 120th-congress report proxies` to generate `data/processed/proxies.md`. If the Tiingo Parquet file is present, the report also shows symbol coverage and compares XLV with French healthcare (Hlth) and XLP with consumer nondurables (NoDur). These are approximate matches. The report reads local files and makes no API requests.
+
+Focus on active correlation to see whether the ETF and industry beat their respective benchmarks on the same days. Tracking error measures how far their daily returns diverge, scaled by √252. The ETF comparison requires adjusted closes for both ends of each French trading interval and excludes terms with any missing intervals. Compare the total returns over the same terms to see how the daily differences compound.
+
+For diversification, compare the two ETFs' residual correlation with the industries' over the same dates. Each fit regresses daily returns above the risk-free rate on an intercept, market excess return, size and value. The report also fits the industries across the full historical D-D-R sample. These in-sample estimates measure shared variation after factor adjustment. They cannot establish independent sources of alpha.
