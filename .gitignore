@@ -1,0 +1,55 @@
+# Python bytecode and interpreter artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments (uv and other tools)
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging and build outputs
+build/
+dist/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+
+# Test, coverage, and type-checking caches
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.mypy_cache/
+.pyre/
+.ruff_cache/
+.hypothesis/
+
+# Jupyter and IPython artifacts
+.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# Local environment and secret files
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Local logs and temporary files
+*.log
+*.tmp
+*.bak
