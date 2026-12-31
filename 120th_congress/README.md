@@ -52,3 +52,79 @@ After `build`, run `uv run 120th-congress report proxies` to generate `data/proc
 Focus on active correlation to see whether the ETF and industry beat their respective benchmarks on the same days. Tracking error measures how far their daily returns diverge, scaled by √252. The ETF comparison requires adjusted closes for both ends of each French trading interval and excludes terms with any missing intervals. Compare the total returns over the same terms to see how the daily differences compound.
 
 For diversification, compare the two ETFs' residual correlation with the industries' over the same dates. Each fit regresses daily returns above the risk-free rate on an intercept, market excess return, size and value. The report also fits the industries across the full historical D-D-R sample. These in-sample estimates measure shared variation after factor adjustment. They cannot establish independent sources of alpha.
+
+## Congressional delegations
+
+From `120th_congress`:
+
+```sh
+uv run 120th-congress fetch voteview
+uv run 120th-congress build
+uv run 120th-congress report delegations
+```
+
+The public fetch caches the combined Voteview membership CSV and two dated
+congressional service JSON files. It reuses SHA-256-verified snapshots offline.
+`--refresh` replaces the snapshots. Keep their metadata sidecars to reproduce a
+run. The CSV sidecar measures coverage in Congress numbers and the JSON sidecars
+measure service start dates. `build` still runs its French pipeline when Voteview
+is absent. A cached CSV by itself produces the member and retrospective ideology
+files. The entry panel also requires both dated service snapshots.
+
+| Output in `data/processed` | Contents |
+| --- | --- |
+| `legislators.parquet` | Original Voteview membership fields keyed by Congress, chamber and ICPSR ID, including presidents, original party codes and both ideology measures |
+| `delegation_entry_roster.parquet` | Dated candidate service records, BioGuide IDs, party and source caucus labels, seat or Senate class, and included or unresolved status |
+| `state_delegations.parquet` | Observed voting seats, affiliation counts and shares, split status, age and service coverage, and changes from the previous Congress, keyed by Congress, state and chamber |
+| `political_features.parquet` | One row per Congress with House and Senate totals, equal-state means and contributing state or seat counts. Join financial data on Congress number |
+| `delegation_ideology_retrospective.parquet` | Term-wide Voteview member-record counts and first-dimension DW-NOMINATE coverage, median, sample standard deviation and Republican minus Democratic mean, separated by state and chamber |
+| `delegation_reconciliation.parquet` | Observed totals and differences against House election-result and Senate Congress-level party division rows, with original reference cells |
+| `delegation_exclusions.json`, `delegations.md` | Counts of excluded candidate records and a coverage and reconciliation report |
+
+The snapshot uses the Senate table's first legislative session date as a shared
+opening-date proxy, with the House Historian supplying the 13th Congress date.
+If neither date is available, it falls back to the constitutional term start and
+marks the date as unverified. Service intervals include the start
+date and exclude the end date. Statehood and delegate indicators screen voting
+membership. The roster preserves historical multi-member House districts and
+checks for conflicting candidates by Senate class or modern House district.
+`voting_seats_observed` counts included records. Vacancies, missing source records
+and unresolved seats require checking against the reference tables. States with
+no observed candidates are absent. An unresolved group can have zero included
+seats and a positive unresolved count.
+
+Party shares use seats with a known affiliation as the denominator. Other
+affiliations count in that denominator, including independents irrespective of
+caucus. Modern D/R shares are available starting with the 35th Congress. Split
+status uses distinct affiliation labels, with null when incomplete evidence
+prevents classifying a group as uniform. Changes subtract the previous Congress's
+value and require both observations. Age approximates years as snapshot year
+minus birth year. Prior service merges overlapping voting-service intervals
+through the constitutional term start. Returning members served at some time in
+the preceding constitutional term, possibly in the other chamber. Returning
+share and mean age use members with observed values. Shares are fractions, and
+changes in shares are differences in fractions.
+
+`entry_date` is the effective snapshot date and `service_retrieved` records
+the latest retrieval time of the dated source files. The date comparison
+`snapshot_by_financial_entry_close` is null for unverified opening dates or absent
+financial observations. A true comparison checks the calendar only. The service
+data is a retrospective reconstruction with revisions and potentially incomplete
+affiliation histories. Review timing, membership and party discrepancies before
+using features for prediction. Voteview scores can incorporate later roll calls
+or retrospective revisions. The retrospective file counts member records for
+states by postal label across the term and can include later replacements and
+historical territorial delegates. Entry features use dated service only, so a
+new entrant's Voteview score is never substituted for missing prior voting data.
+
+Source attribution follows the provider documentation. The dated service
+dataset is released under CC0. The Voteview member documentation supplies a
+dataset citation. A separate reuse license for that CSV was not verified, so
+the raw snapshot stays local.
+
+- Voteview, Congressional Roll-Call Votes Database. [Member codebook and citation](https://voteview.com/articles/data_help_members). [Party codes](https://voteview.com/articles/data_help_parties).
+- [United States Congress Legislators](https://github.com/unitedstates/congress-legislators) for dated service, party and birth data.
+- [Senate Party Division](https://www.senate.gov/about/parties-leadership/party-division.htm) for session dates and comparison totals.
+- [House Party Divisions](https://history.house.gov/Institution/Party-Divisions/Party-Divisions/) for House comparisons.
+- Congressional Research Service, [Admission of States to the Union](https://www.everycrsreport.com/reports/R47747.html) for statehood dates.
+- [House session dates for the 10th through 19th Congresses](https://history.house.gov/Institution/Session-Dates/10-19/) for the 13th Congress opening date.

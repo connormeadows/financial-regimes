@@ -45,25 +45,26 @@ def read_cache(path):
     return payload
 
 
-def fetch(path, url, parse, refresh, request, **params):
+def fetch(path, url, parse, refresh, request, *, coverage="date", **params):
     if path.exists() and not refresh:
         read_cache(path)
         print("Cached", path)
         return
     payload = request()
-    dates = parse(payload)["date"]
+    values = parse(payload)[coverage]
     meta = {
         "source": url,
         "params": params,
         "retrieved": datetime.now(UTC).isoformat(),
         "sha256": hashlib.sha256(payload).hexdigest(),
-        "rows": len(dates),
-        "start": str(dates.min()),
-        "end": str(dates.max()),
+        "rows": len(values),
+        **({"coverage": coverage} if coverage != "date" else {}),
+        "start": str(values.min()),
+        "end": str(values.max()),
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
     tmp.write_bytes(payload)
     tmp.replace(path)
     path.with_suffix(".meta.json").write_text(json.dumps(meta, indent=2))
-    print(path, meta["start"], meta["end"], len(dates))
+    print(path, meta["start"], meta["end"], len(values))
