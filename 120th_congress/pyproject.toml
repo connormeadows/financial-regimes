@@ -1,0 +1,20 @@
+[project]
+name = "120th-congress"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Connor", email = "connormeadows2000@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = []
+
+[project.scripts]
+120th-congress = "_120th_congress:main"
+
+[tool.uv.build-backend]
+module-name = "_120th_congress"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
