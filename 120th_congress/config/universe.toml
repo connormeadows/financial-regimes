@@ -1,0 +1,4 @@
+[tiingo]
+benchmark = "SPY"
+tickers = ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
+start_date = "1993-01-01"

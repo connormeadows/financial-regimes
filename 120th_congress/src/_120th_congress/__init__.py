@@ -1,2 +1,3 @@
-def main() -> None:
-    print("Hello from 120th-congress!")
+from .cli import main
+
+__all__ = ["main"]
