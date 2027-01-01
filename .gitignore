@@ -53,3 +53,6 @@ Thumbs.db
 *.log
 *.tmp
 *.bak
+
+# Rust build outputs
+/target/

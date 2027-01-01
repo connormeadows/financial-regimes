@@ -1,0 +1,22 @@
+[project]
+name = "regimes-mcp"
+version = "0.1.0"
+description = "Unified MCP server for multi-regime quantitative research"
+requires-python = ">=3.14"
+dependencies = [
+    "mcp>=1.9.0",
+    "regimes-core",
+]
+
+[project.scripts]
+regimes-mcp = "regimes_mcp.server:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "regimes_mcp"
+
+[tool.uv.sources]
+regimes-core = { workspace = true }

@@ -1,0 +1,11 @@
+[package]
+name = "regimes-mcp"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+regimes-core = { path = "../regimes-core" }
+serde_json.workspace = true
+serde.workspace = true
+rmcp = { version = "=3.17.1", features = ["server", "transport-io"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-std"] }

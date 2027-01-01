@@ -1,0 +1,38 @@
+[project]
+name = "regimes-workspace"
+version = "0.1.0"
+description = "MCP-first multi-regime quantitative research workspace"
+requires-python = ">=3.14"
+dependencies = [
+    "regimes-core",
+    "regimes-mcp",
+    "120th-congress",
+]
+
+[tool.uv.workspace]
+members = [
+    "packages/regimes-core",
+    "packages/regimes-mcp",
+    "120th_congress",
+]
+
+[tool.uv.sources]
+regimes-core = { workspace = true }
+regimes-mcp = { workspace = true }
+120th-congress = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "packages/regimes-core/tests",
+    "packages/regimes-mcp/tests",
+    "120th_congress/tests",
+]
+
+[tool.ruff]
+target-version = "py314"
