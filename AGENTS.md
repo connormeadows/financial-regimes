@@ -4,11 +4,13 @@ Shared instructions for Antigravity and Codex. Tool-specific extensions live und
 
 ## Layout
 
-- `120th_congress/` — active Python research package (historical US industry returns and congressional delegation regimes).
+- `packages/regimes-core/` — shared regime plugin registry, leakage-guarded Polars query engine, and dynamic gRPC reflection client for the local `stats.v1` service (`127.0.0.1:50051`).
+- `packages/regimes-mcp/` — unified MCP server (`uv run regimes-mcp`, `stdio` default or `--transport streamable-http --port 3001`).
+- `120th_congress/` — first registered regime plugin (historical US industry returns and congressional delegation regimes).
 - `.agents/skills/` — shared on-demand runbooks discovered by both Antigravity and Codex.
 - `.agents/hooks.json`, `.agents/hooks/` — Antigravity-only lifecycle hooks.
 
-Future research projects may live alongside `120th_congress/` with their own scoped `AGENTS.md`.
+Future research regimes live alongside `120th_congress/` as `uv` workspace members exposing a `[project.entry-points."regimes.plugins"]` factory returning `RegimeSpec`.
 
 ## Secrets & Data Boundaries
 

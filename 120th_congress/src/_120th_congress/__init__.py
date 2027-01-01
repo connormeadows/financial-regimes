@@ -1,3 +1,3 @@
-from .cli import main
+from .regime import get_regime_spec
 
-__all__ = ["main"]
+__all__ = ["get_regime_spec"]

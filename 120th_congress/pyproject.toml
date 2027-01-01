@@ -6,17 +6,21 @@ readme = "README.md"
 authors = [
     { name = "Connor", email = "connormeadows2000@gmail.com" }
 ]
-requires-python = ">=3.15"
+requires-python = ">=3.14"
 dependencies = [
     "exchange-calendars>=4.13.5",
     "httpx>=0.29.0",
     "numpy>=2.6.0",
-    "polars>=2.2.0",
+    "polars>=1.20.0",
     "python-dotenv>=1.2.5",
+    "regimes-core",
 ]
 
-[project.scripts]
-120th-congress = "_120th_congress:main"
+[project.entry-points."regimes.plugins"]
+120th_congress = "_120th_congress.regime:get_regime_spec"
+
+[tool.uv.sources]
+regimes-core = { workspace = true }
 
 [tool.uv.build-backend]
 module-name = "_120th_congress"
